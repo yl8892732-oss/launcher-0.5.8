@@ -7,8 +7,8 @@
 使用 **Node.js 24 LTS（24.10 或更高的 24.x）和 npm**。在仓库根目录执行以下命令。下载 ZIP 的用户直接进入解压后的目录，从 `npm run setup` 开始。
 
 ```sh
-git clone https://github.com/yl8892732-oss/launcher-0.5.7.git
-cd launcher-0.5.7
+git clone https://github.com/yl8892732-oss/launcher-0.5.8.git
+cd launcher-0.5.8
 npm run setup
 npm start
 ```
