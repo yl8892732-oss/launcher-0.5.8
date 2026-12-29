@@ -1,0 +1,23 @@
+[
+  {
+    "goal": "复现论文",
+    "title": "配置环境",
+    "part": "验证 GPU",
+    "lastDone": "安装 PyTorch",
+    "pace": 5
+  },
+  {
+    "goal": "写报告",
+    "title": "分析销售变化",
+    "part": "说明本月销量下降的原因",
+    "lastDone": "完成销量对比图",
+    "pace": 8
+  },
+  {
+    "goal": "准备答辩",
+    "title": "准备方法部分",
+    "part": "练习解释实验对照组",
+    "lastDone": "完成方法页幻灯片",
+    "pace": 5
+  }
+]

@@ -21,7 +21,7 @@ function load(relative, globals = {}) {
   vm.runInNewContext(code, { module, exports: module.exports, Date, Promise, Uint8Array, crypto: webcrypto,
     ...globals, require: id => {
       if (id === '../../app/src/domain') return load('app/src/domain.ts');
-      if (id === './nudges.ts' || id === './work.ts' || id === './backup.ts') return load('pwa/src/' + id.slice(2));
+      if (id === './category.ts' || id === './nudges.ts' || id === './work.ts' || id === './backup.ts') return load('pwa/src/' + id.slice(2));
       throw new Error('Unexpected dependency: ' + id);
     } }, { filename });
   return module.exports;

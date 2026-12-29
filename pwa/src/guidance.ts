@@ -1,17 +1,22 @@
+import {category} from './category.ts';
+
 export function suggestions(title: string, next: string, cue: string, minutes=0) {
   title=next||title;
-  const code=/代码|编程|开发|调试|修复|复现论文|配置环境|GPU|PyTorch/i.test(title);
+  const group=category(title);
+  const code=group==='编程',writing=group==='写作',reading=group==='阅读';
   let first='把第一件要用的东西放到手边。';
   if (/验证\s*GPU/i.test(title)) first='如果用的是 PyTorch，先在当前环境查看 torch.cuda.is_available() 的结果。';
   else if (/安装\s*PyTorch/i.test(title)) first='打开项目依赖清单，找到 torch 的版本要求。';
+  else if (/单元测试|集成测试/.test(title)&&code) first='打开项目的测试目录，找一个相似的测试用例。';
+  else if (/复现/.test(title)&&code) first='打开项目说明，找到环境要求和运行示例。';
+  else if (reading) first='翻到要读的地方，先读第一段。';
   else if (code) first='打开项目，选一个要查看的文件。';
-  else if (/写|论文|报告|方案|文档|简历/.test(title)) first='打开文档，写下一个小标题。';
+  else if (writing) first='打开文档，写下一个小标题。';
   else if (/整理|收拾|清理|打扫/.test(title)) first='只把眼前的一件物品放回原处。';
   else if (/复习|学习|阅读|读书|背单词/.test(title)) first='翻到上次停下的地方，只读一段。';
   else if (/运动|跑步|散步|健身/.test(title)) first='换上鞋，先走到门口。';
   else if (/邮件|回复|联系|沟通/.test(title)) first='打开对话，先写一句草稿，暂时不用发。';
 
-  const writing=!code&&/写|论文|报告|方案|文档|简历/.test(title);
   const mail=/邮件|回复|联系|沟通/.test(title);
   let chunk=minutes?'写下一个能单独完成的小动作，做完就停下来看看。':'挑出两分钟能做完的一小部分。';
   if(minutes>15){
@@ -22,7 +27,7 @@ export function suggestions(title: string, next: string, cue: string, minutes=0)
     if(mail)chunk='只写一句收件人最需要知道的结论，先不发送。';
     else if(writing)chunk='打开文档，只写一句最想说明的观点。';
   }
-  if(code)chunk=first;
+  if(code||reading)chunk=first;
   else if(next&&!writing&&!mail)chunk='只看「'+next.slice(0,160)+'」需要的第一份材料。';
   return [
     {reason:'不知道怎么开始', guide:title==='整理代码'?'想整理哪个文件或模块？可以直接写在下面。':next?'接着眼前这一步，也可以改小一点。':'做完这个动作就可以停。', steps:[next||first,next?first:'列出开始前唯一需要的东西。']},

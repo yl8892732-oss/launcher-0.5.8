@@ -14,7 +14,7 @@ test('口述校验 · 十组预期主题与刻意误收、漏项',()=>{
   for(const {input,expectedTopics} of fixtures){
     const result=sort(input,expectedTopics);
     const expected=expectedTopics.map(topic=>({
-      买鸡蛋:'今天买鸡蛋',拿快递:input.startsWith('我今天')?'今天拿快递':'拿快递',买面包:'明天买面包'
+      开会:'明早九点开会',买鸡蛋:'今天买鸡蛋',拿快递:input.startsWith('我今天')?'今天拿快递':'拿快递',买面包:'明天买面包'
     })[topic]??topic);
     assert.deepEqual(result.items.map(r=>r.text),expected,input);
     assert.deepEqual(result.review??[],[],input);

@@ -1,0 +1,31 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Launcher · 本机评测</title>
+<style>body{max-width:540px;margin:6vh auto;padding:20px;background:#eff5ef;color:#173d34;font:16px/1.7 system-ui}main{padding:26px;background:white;border-radius:22px}h1{font-size:26px}pre{white-space:pre-wrap;overflow-wrap:anywhere;max-height:30vh;overflow:auto}input,button{box-sizing:border-box;width:100%;font:inherit;padding:10px;border-radius:12px;border:1px solid #547a70;margin:6px auto}button{background:#185744;color:white;cursor:pointer}button:disabled{opacity:.5}progress{accent-color:#185744;width:100%}</style>
+<main><small>LAUNCHER　0.5.8　/　本机评测</small>
+<h1>@group</h1>
+<p>仅发送本批 @count 组虚构样例，最多 @limit 次 deepseek-flash 请求。使用你的余额，按实际用量计费。不会读取个人待办。</p>
+<details><summary>查看本批输入</summary><pre>@examples</pre></details>
+<p>密钥由本机进程临时转交 DeepSeek，不写进结果文件。草稿、核对提示、用量和耗时保存在本机。请不要让浏览器保存密码。</p>
+<label>DeepSeek API Key<input id="key" type="password" autocomplete="off" spellcheck="false" placeholder="sk-…"></label>
+<button id="start">同意计费并开始本批评测</button><button id="stop" hidden>停止后续请求</button>
+<progress max="@count" value="0"></progress><p role="status"></p><small>停止前已发出的请求仍可能计费。结束后服务自动关闭。</small></main>
+<script>
+const el=s=>document.querySelector(s),key=el('#key'),start=el('#start'),stopButton=el('#stop'),msg=el('[role=status]');
+async function update(){
+  const s=await (await fetch('/state')).json();
+  msg.textContent=s.state+'　'+s.count+' / @count 组　'+s.calls+' 次请求';
+  el('progress').value=s.count;
+  start.disabled=key.disabled=s.state!=='等待确认';
+  stopButton.hidden=!s.busy;
+  if(!s.busy&&start.disabled)clearInterval(timer);
+}
+start.onclick=async()=>{
+  const value=key.value.trim();
+  if(!/^sk-[A-Za-z0-9_-]{16,200}$/.test(value)){key.setCustomValidity('请核对密钥格式');key.reportValidity();return}
+  key.value='';start.disabled=true;
+  await fetch('/run',{method:'POST',headers:{Authorization:'Bearer '+value}});await update();
+};
+key.oninput=()=>key.setCustomValidity('');
+stopButton.onclick=()=>fetch('/stop',{method:'POST'}).then(update);
+const timer=setInterval(update,1200);update();
+</script></html>

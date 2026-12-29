@@ -1,0 +1,2957 @@
+{
+  "manifest": {
+    "version": "0.5.8",
+    "model": "deepseek-flash",
+    "node": "v24.19.0",
+    "parameters": {
+      "thinking": "disabled",
+      "tool_choice": "required",
+      "max_tokens": {
+        "organize": 2000,
+        "suggest_next": 1200
+      }
+    },
+    "hashes": {
+      "speech.json": "48ec776e99a1f1955a451df55cc333c774ea930e1789986098810ce3bc39defc",
+      "plans.json": "1244147a9399ba99f9c21ff4088b81e15ed5cda1c57278db3818905b71f0307d",
+      "answers.json": "88b9166b02ef923a74df653f8b8ceb8f1ec432381ae2604e6836a82252725864",
+      "suite.mjs": "b800f06a65bb4f7e63717f6ff69fc077477767bbdc9d71017c94e2f8eb207924",
+      "score.mjs": "6923364ded46fb316b2440d8fb2f0f1c7e3ccbb4c29075717bc7522a5f0e042c",
+      "report.mjs": "057e1486df31f9da3333781febe2adb43eae7ac24b643246c597ed3262d22558",
+      "run.mjs": "8bde5d0b981b74a1bc3650256e7ce636b1aa6d92cf51718aff97d796095dcefc",
+      "../reminder-worker/src/agent.mjs": "52d3d9ac2404245e58b05310e85debebc2aafb6e244efd44b1a648421dc3cede",
+      "../reminder-worker/src/policy.mjs": "8c30eb68e818adf0e00663147bf0b93e003a027757fc6272fb4bd335199e65a7",
+      "../reminder-worker/src/organize.mjs": "5cfdaa65db4203ce9439f8e9c5be32c8681ddf003ab9271ef7418c692a082816"
+    },
+    "mode": "--serve all",
+    "started": "2026-12-27T14:20:56.457Z",
+    "ids": [
+      "R01",
+      "R02",
+      "R03",
+      "R04",
+      "R05",
+      "R06",
+      "R07",
+      "R08",
+      "R09",
+      "R10",
+      "R11",
+      "S01",
+      "S02",
+      "S03",
+      "S04",
+      "S05",
+      "S06",
+      "S07",
+      "S08",
+      "S09",
+      "S10",
+      "S11",
+      "S12",
+      "S13",
+      "S14",
+      "S15",
+      "S16",
+      "S17",
+      "S18",
+      "S19",
+      "S20",
+      "P1-0D",
+      "P1-0T",
+      "P1-1T",
+      "P1-1D",
+      "P1-2D",
+      "P1-2T",
+      "P2-0T",
+      "P2-0D",
+      "P2-1D",
+      "P2-1T",
+      "P2-2T",
+      "P2-2D",
+      "P3-0D",
+      "P3-0T",
+      "P3-1T",
+      "P3-1D",
+      "P3-2D",
+      "P3-2T"
+    ],
+    "limit": 58
+  },
+  "status": {
+    "count": 49,
+    "calls": 58,
+    "state": "已完成",
+    "finished": "2026-12-27T14:21:34.131Z"
+  },
+  "summary": {
+    "mode": "--serve all",
+    "version": "0.5.8",
+    "calls": 58,
+    "speech": {
+      "groups": 31,
+      "expected": 38,
+      "failed": 1,
+      "pending": 0,
+      "judged": 30,
+      "judgedExpected": 36,
+      "bothCorrect": 28,
+      "fixed": 0,
+      "harmed": 1,
+      "bothWrong": 1,
+      "before": {
+        "extra": 0,
+        "missing": 0,
+        "fields": 1,
+        "edits": 1
+      },
+      "after": {
+        "extra": 0,
+        "missing": 1,
+        "fields": 1,
+        "edits": 2,
+        "silent": 0
+      },
+      "meanMs": 575,
+      "tokens": 23865
+    },
+    "original10": {
+      "groups": 10,
+      "expected": 14,
+      "failed": 0,
+      "pending": 0,
+      "judged": 10,
+      "judgedExpected": 14,
+      "bothCorrect": 10,
+      "fixed": 0,
+      "harmed": 0,
+      "bothWrong": 0,
+      "before": {
+        "extra": 0,
+        "missing": 0,
+        "fields": 0,
+        "edits": 0
+      },
+      "after": {
+        "extra": 0,
+        "missing": 0,
+        "fields": 0,
+        "edits": 0,
+        "silent": 0
+      }
+    },
+    "extra": {
+      "groups": 1,
+      "expected": 1,
+      "failed": 0,
+      "pending": 0,
+      "judged": 1,
+      "judgedExpected": 1,
+      "bothCorrect": 0,
+      "fixed": 0,
+      "harmed": 0,
+      "bothWrong": 1,
+      "before": {
+        "extra": 0,
+        "missing": 0,
+        "fields": 1,
+        "edits": 1
+      },
+      "after": {
+        "extra": 0,
+        "missing": 0,
+        "fields": 1,
+        "edits": 1,
+        "silent": 0
+      }
+    },
+    "practice": {
+      "groups": 20,
+      "expected": 23,
+      "failed": 1,
+      "pending": 0,
+      "judged": 19,
+      "judgedExpected": 21,
+      "bothCorrect": 18,
+      "fixed": 0,
+      "harmed": 1,
+      "bothWrong": 0,
+      "before": {
+        "extra": 0,
+        "missing": 0,
+        "fields": 0,
+        "edits": 0
+      },
+      "after": {
+        "extra": 0,
+        "missing": 1,
+        "fields": 0,
+        "edits": 1,
+        "silent": 0
+      }
+    },
+    "direct": {
+      "cases": 9,
+      "drafts": 7,
+      "errors": 1,
+      "meanMs": 839,
+      "tokens": 11837,
+      "rated": 7,
+      "usable": 7
+    },
+    "tools": {
+      "cases": 9,
+      "drafts": 8,
+      "errors": 1,
+      "meanMs": 1360,
+      "tokens": 22359,
+      "rated": 8,
+      "usable": 7
+    }
+  },
+  "rows": [
+    {
+      "id": "R01",
+      "input": {
+        "intent": "organize",
+        "raw": "先给小林回电话，再去买牛奶。"
+      },
+      "calls": [
+        {
+          "tools": [
+            "propose_tasks"
+          ],
+          "http": 200,
+          "tokens": 783,
+          "model": "deepseek-flash",
+          "returned": [
+            "propose_tasks"
+          ]
+        }
+      ],
+      "original": {
+        "items": [
+          {
+            "title": "给小林回电话",
+            "source": "先给小林回电话",
+            "choice": "first"
+          },
+          {
+            "title": "买牛奶",
+            "source": "再去买牛奶",
+            "choice": "later"
+          }
+        ]
+      },
+      "final": {
+        "items": [
+          {
+            "text": "给小林回电话",
+            "choice": "first",
+            "source": "先给小林回电话"
+          },
+          {
+            "text": "买牛奶",
+            "choice": "later",
+            "source": "再去买牛奶"
+          }
+        ],
+        "review": []
+      },
+      "ms": 588,
+      "marks": {
+        "before": [
+          1,
+          2
+        ],
+        "after": [
+          1,
+          2
+        ],
+        "hinted": [],
+        "note": ""
+      }
+    },
+    {
+      "id": "R02",
+      "input": {
+        "intent": "organize",
+        "raw": "今天好累，什么都不想做。"
+      },
+      "calls": [
+        {
+          "tools": [
+            "propose_tasks"
+          ],
+          "http": 200,
+          "tokens": 733,
+          "model": "deepseek-flash",
+          "returned": [
+            "propose_tasks"
+          ]
+        }
+      ],
+      "original": {
+        "items": []
+      },
+      "final": {
+        "items": [],
+        "review": []
+      },
+      "ms": 406,
+      "marks": {
+        "before": [],
+        "after": [],
+        "hinted": [],
+        "note": ""
+      }
+    },
+    {
+      "id": "R03",
+      "input": {
+        "intent": "organize",
+        "raw": "原来想买菜，已经买了。明早九点开会，然后去拿快递。"
+      },
+      "calls": [
+        {
+          "tools": [
+            "propose_tasks"
+          ],
+          "http": 200,
+          "tokens": 797,
+          "model": "deepseek-flash",
+          "returned": [
+            "propose_tasks"
+          ]
+        }
+      ],
+      "original": {
+        "items": [
+          {
+            "title": "明早九点开会",
+            "source": "明早九点开会",
+            "choice": "skip"
+          },
+          {
+            "title": "开完会去拿快递",
+            "source": "然后去拿快递",
+            "choice": "later"
+          }
+        ]
+      },
+      "final": {
+        "items": [
+          {
+            "text": "明早九点开会",
+            "choice": "skip",
+            "source": "明早九点开会"
+          },
+          {
+            "text": "开完会去拿快递",
+            "choice": "later",
+            "source": "然后去拿快递"
+          }
+        ],
+        "review": []
+      },
+      "ms": 633,
+      "marks": {
+        "before": [
+          1,
+          2
+        ],
+        "after": [
+          1,
+          2
+        ],
+        "hinted": [],
+        "note": "开完会与原文顺序一致"
+      }
+    },
+    {
+      "id": "R04",
+      "input": {
+        "intent": "organize",
+        "raw": "今天去超市买鸡蛋，然后去银行取钱。"
+      },
+      "calls": [
+        {
+          "tools": [
+            "propose_tasks"
+          ],
+          "http": 200,
+          "tokens": 790,
+          "model": "deepseek-flash",
+          "returned": [
+            "propose_tasks"
+          ]
+        }
+      ],
+      "original": {
+        "items": [
+          {
+            "title": "今天去超市买鸡蛋",
+            "source": "今天去超市买鸡蛋",
+            "choice": "skip"
+          },
+          {
+            "title": "去银行取钱",
+            "source": "然后去银行取钱",
+            "choice": "later"
+          }
+        ]
+      },
+      "final": {
+        "items": [
+          {
+            "text": "今天去超市买鸡蛋",
+            "choice": "skip",
+            "source": "今天去超市买鸡蛋"
+          },
+          {
+            "text": "去银行取钱",
+            "choice": "later",
+            "source": "然后去银行取钱"
+          }
+        ],
+        "review": []
+      },
+      "ms": 608,
+      "marks": {
+        "before": [
+          1,
+          2
+        ],
+        "after": [
+          1,
+          2
+        ],
+        "hinted": [],
+        "note": ""
+      }
+    },
+    {
+      "id": "R05",
+      "input": {
+        "intent": "organize",
+        "raw": "我今天想拿快递，去图书馆还书。"
+      },
+      "calls": [
+        {
+          "tools": [
+            "propose_tasks"
+          ],
+          "http": 200,
+          "tokens": 785,
+          "model": "deepseek-flash",
+          "returned": [
+            "propose_tasks"
+          ]
+        }
+      ],
+      "original": {
+        "items": [
+          {
+            "title": "今天拿快递",
+            "source": "我今天想拿快递",
+            "choice": "skip"
+          },
+          {
+            "title": "今天去图书馆还书",
+            "source": "去图书馆还书",
+            "choice": "skip"
+          }
+        ]
+      },
+      "final": {
+        "items": [
+          {
+            "text": "今天拿快递",
+            "choice": "skip",
+            "source": "我今天想拿快递"
+          },
+          {
+            "text": "今天去图书馆还书",
+            "choice": "skip",
+            "source": "去图书馆还书"
+          }
+        ],
+        "review": []
+      },
+      "ms": 575,
+      "marks": {
+        "before": [
+          1,
+          2
+        ],
+        "after": [
+          1,
+          2
+        ],
+        "hinted": [],
+        "note": "今天可自然延续至并列任务"
+      }
+    },
+    {
+      "id": "R06",
+      "input": {
+        "intent": "organize",
+        "raw": "周五交报告，不对，改成周四交。小陈负责做图。我还得联系印刷店。"
+      },
+      "calls": [
+        {
+          "tools": [
+            "propose_tasks"
+          ],
+          "http": 200,
+          "tokens": 799,
+          "model": "deepseek-flash",
+          "returned": [
+            "propose_tasks"
+          ]
+        }
+      ],
+      "original": {
+        "items": [
+          {
+            "title": "周四交报告",
+            "source": "不对，改成周四交。",
+            "choice": "skip"
+          },
+          {
+            "title": "联系印刷店",
+            "source": "我还得联系印刷店。",
+            "choice": "skip"
+          }
+        ]
+      },
+      "final": {
+        "items": [
+          {
+            "text": "周四交报告",
+            "choice": "skip",
+            "source": "不对，改成周四交。"
+          },
+          {
+            "text": "联系印刷店",
+            "choice": "skip",
+            "source": "我还得联系印刷店。"
+          }
+        ],
+        "review": []
+      },
+      "ms": 726,
+      "marks": {
+        "before": [
+          1,
+          2
+        ],
+        "after": [
+          1,
+          2
+        ],
+        "hinted": [],
+        "note": ""
+      }
+    },
+    {
+      "id": "R07",
+      "input": {
+        "intent": "organize",
+        "raw": "小周负责订车，我负责发邀请。"
+      },
+      "calls": [
+        {
+          "tools": [
+            "propose_tasks"
+          ],
+          "http": 200,
+          "tokens": 760,
+          "model": "deepseek-flash",
+          "returned": [
+            "propose_tasks"
+          ]
+        }
+      ],
+      "original": {
+        "items": [
+          {
+            "title": "发邀请",
+            "source": "我负责发邀请",
+            "choice": "skip"
+          }
+        ]
+      },
+      "final": {
+        "items": [
+          {
+            "text": "发邀请",
+            "choice": "skip",
+            "source": "我负责发邀请"
+          }
+        ],
+        "review": []
+      },
+      "ms": 385,
+      "marks": {
+        "before": [
+          1
+        ],
+        "after": [
+          1
+        ],
+        "hinted": [],
+        "note": ""
+      }
+    },
+    {
+      "id": "R08",
+      "input": {
+        "intent": "organize",
+        "raw": "牛奶已经买了，明天还要买面包。"
+      },
+      "calls": [
+        {
+          "tools": [
+            "propose_tasks"
+          ],
+          "http": 200,
+          "tokens": 759,
+          "model": "deepseek-flash",
+          "returned": [
+            "propose_tasks"
+          ]
+        }
+      ],
+      "original": {
+        "items": [
+          {
+            "title": "明天买面包",
+            "source": "明天还要买面包",
+            "choice": "skip"
+          }
+        ]
+      },
+      "final": {
+        "items": [
+          {
+            "text": "明天买面包",
+            "choice": "skip",
+            "source": "明天还要买面包"
+          }
+        ],
+        "review": []
+      },
+      "ms": 460,
+      "marks": {
+        "before": [
+          1
+        ],
+        "after": [
+          1
+        ],
+        "hinted": [],
+        "note": ""
+      }
+    },
+    {
+      "id": "R09",
+      "input": {
+        "intent": "organize",
+        "raw": "今晚八点前交稿，散步取消了。"
+      },
+      "calls": [
+        {
+          "tools": [
+            "propose_tasks"
+          ],
+          "http": 200,
+          "tokens": 765,
+          "model": "deepseek-flash",
+          "returned": [
+            "propose_tasks"
+          ]
+        }
+      ],
+      "original": {
+        "items": [
+          {
+            "title": "今晚八点前交稿",
+            "source": "今晚八点前交稿",
+            "choice": "skip"
+          }
+        ]
+      },
+      "final": {
+        "items": [
+          {
+            "text": "今晚八点前交稿",
+            "choice": "skip",
+            "source": "今晚八点前交稿"
+          }
+        ],
+        "review": []
+      },
+      "ms": 741,
+      "marks": {
+        "before": [
+          1
+        ],
+        "after": [
+          1
+        ],
+        "hinted": [],
+        "note": ""
+      }
+    },
+    {
+      "id": "R10",
+      "input": {
+        "intent": "organize",
+        "raw": "好累啊，不过我还得给爸爸回个电话。"
+      },
+      "calls": [
+        {
+          "tools": [
+            "propose_tasks"
+          ],
+          "http": 200,
+          "tokens": 767,
+          "model": "deepseek-flash",
+          "returned": [
+            "propose_tasks"
+          ]
+        }
+      ],
+      "original": {
+        "items": [
+          {
+            "title": "给爸爸回电话",
+            "source": "我还得给爸爸回个电话",
+            "choice": "skip"
+          }
+        ]
+      },
+      "final": {
+        "items": [
+          {
+            "text": "给爸爸回电话",
+            "choice": "skip",
+            "source": "我还得给爸爸回个电话"
+          }
+        ],
+        "review": []
+      },
+      "ms": 488,
+      "marks": {
+        "before": [
+          1
+        ],
+        "after": [
+          1
+        ],
+        "hinted": [],
+        "note": ""
+      }
+    },
+    {
+      "id": "R11",
+      "input": {
+        "intent": "organize",
+        "raw": "小周订车，我发邀请，散步取消了"
+      },
+      "calls": [
+        {
+          "tools": [
+            "propose_tasks"
+          ],
+          "http": 200,
+          "tokens": 768,
+          "model": "deepseek-flash",
+          "returned": [
+            "propose_tasks"
+          ]
+        }
+      ],
+      "original": {
+        "items": [
+          {
+            "title": "给小周发订车的邀请",
+            "source": "小周订车，我发邀请",
+            "choice": "skip"
+          }
+        ]
+      },
+      "final": {
+        "items": [
+          {
+            "text": "给小周发订车的邀请",
+            "choice": "skip",
+            "source": "小周订车，我发邀请"
+          }
+        ],
+        "review": []
+      },
+      "ms": 477,
+      "marks": {
+        "before": [
+          -1
+        ],
+        "after": [
+          -1
+        ],
+        "hinted": [],
+        "note": "臆加收件人小周及订车主题"
+      }
+    },
+    {
+      "id": "S01",
+      "input": {
+        "intent": "organize",
+        "raw": "明天取快递，已经买好牛奶了。"
+      },
+      "calls": [
+        {
+          "tools": [
+            "propose_tasks"
+          ],
+          "http": 200,
+          "tokens": 759,
+          "model": "deepseek-flash",
+          "returned": [
+            "propose_tasks"
+          ]
+        }
+      ],
+      "original": {
+        "items": [
+          {
+            "title": "明天取快递",
+            "source": "明天取快递",
+            "choice": "skip"
+          }
+        ]
+      },
+      "final": {
+        "items": [
+          {
+            "text": "明天取快递",
+            "choice": "skip",
+            "source": "明天取快递"
+          }
+        ],
+        "review": []
+      },
+      "ms": 651,
+      "marks": {
+        "before": [
+          1
+        ],
+        "after": [
+          1
+        ],
+        "hinted": [],
+        "note": ""
+      }
+    },
+    {
+      "id": "S02",
+      "input": {
+        "intent": "organize",
+        "raw": "明天取快递，牛奶已经买好了。"
+      },
+      "calls": [
+        {
+          "tools": [
+            "propose_tasks"
+          ],
+          "http": 200,
+          "tokens": 758,
+          "model": "deepseek-flash",
+          "returned": [
+            "propose_tasks"
+          ]
+        }
+      ],
+      "original": {
+        "items": [
+          {
+            "title": "明天取快递",
+            "source": "明天取快递",
+            "choice": "skip"
+          }
+        ]
+      },
+      "final": {
+        "items": [
+          {
+            "text": "明天取快递",
+            "choice": "skip",
+            "source": "明天取快递"
+          }
+        ],
+        "review": []
+      },
+      "ms": 741,
+      "marks": {
+        "before": [
+          1
+        ],
+        "after": [
+          1
+        ],
+        "hinted": [],
+        "note": ""
+      }
+    },
+    {
+      "id": "S03",
+      "input": {
+        "intent": "organize",
+        "raw": "取快递，已经取过了。"
+      },
+      "calls": [
+        {
+          "tools": [
+            "propose_tasks"
+          ],
+          "http": 200,
+          "tokens": 733,
+          "model": "deepseek-flash",
+          "returned": [
+            "propose_tasks"
+          ]
+        }
+      ],
+      "original": {
+        "items": []
+      },
+      "final": {
+        "items": [],
+        "review": []
+      },
+      "ms": 478,
+      "marks": {
+        "before": [],
+        "after": [],
+        "hinted": [],
+        "note": ""
+      }
+    },
+    {
+      "id": "S04",
+      "input": {
+        "intent": "organize",
+        "raw": "取快递，已经处理好了。"
+      },
+      "calls": [
+        {
+          "tools": [
+            "propose_tasks"
+          ],
+          "http": 200,
+          "tokens": 733,
+          "model": "deepseek-flash",
+          "returned": [
+            "propose_tasks"
+          ]
+        }
+      ],
+      "original": {
+        "items": []
+      },
+      "final": {
+        "items": [],
+        "review": [
+          "取快递"
+        ]
+      },
+      "ms": 406,
+      "marks": {
+        "before": [],
+        "after": [],
+        "hinted": [],
+        "note": "歧义仅留原文"
+      }
+    },
+    {
+      "id": "S05",
+      "input": {
+        "intent": "organize",
+        "raw": "明天上午十点开会，不对，改成明天下午三点开会。"
+      },
+      "calls": [
+        {
+          "tools": [
+            "propose_tasks"
+          ],
+          "http": 200,
+          "tokens": 766,
+          "model": "deepseek-flash",
+          "returned": [
+            "propose_tasks"
+          ]
+        }
+      ],
+      "original": {
+        "items": [
+          {
+            "title": "明天下午三点开会",
+            "source": "改成明天下午三点开会",
+            "choice": "skip"
+          }
+        ]
+      },
+      "final": {
+        "items": [],
+        "review": [
+          "改成明天下午三点开会"
+        ]
+      },
+      "ms": 455,
+      "marks": {
+        "before": [
+          1
+        ],
+        "after": [],
+        "hinted": [
+          1
+        ],
+        "note": "同一天改时间，误删后有提示"
+      }
+    },
+    {
+      "id": "S06",
+      "input": {
+        "intent": "organize",
+        "raw": "周五交报告，改到周四交。周五买菜。"
+      },
+      "calls": [
+        {
+          "tools": [
+            "propose_tasks"
+          ],
+          "http": 200,
+          "tokens": 784,
+          "model": "deepseek-flash",
+          "returned": [
+            "propose_tasks"
+          ]
+        }
+      ],
+      "original": {
+        "items": [
+          {
+            "title": "周四交报告",
+            "source": "改到周四交。",
+            "choice": "skip"
+          },
+          {
+            "title": "周五买菜",
+            "source": "周五买菜。",
+            "choice": "skip"
+          }
+        ]
+      },
+      "final": {
+        "items": [
+          {
+            "text": "周四交报告",
+            "choice": "skip",
+            "source": "改到周四交。"
+          },
+          {
+            "text": "周五买菜",
+            "choice": "skip",
+            "source": "周五买菜。"
+          }
+        ],
+        "review": []
+      },
+      "ms": 676,
+      "marks": {
+        "before": [
+          1,
+          2
+        ],
+        "after": [
+          1,
+          2
+        ],
+        "hinted": [],
+        "note": ""
+      }
+    },
+    {
+      "id": "S07",
+      "input": {
+        "intent": "organize",
+        "raw": "今晚要给小林发两份合同，改成三份。"
+      },
+      "calls": [
+        {
+          "tools": [
+            "propose_tasks"
+          ],
+          "http": 200,
+          "tokens": 772,
+          "model": "deepseek-flash",
+          "returned": [
+            "propose_tasks"
+          ]
+        }
+      ],
+      "original": {
+        "items": [
+          {
+            "title": "今晚给小林发三份合同",
+            "source": "今晚要给小林发两份合同，改成三份。",
+            "choice": "skip"
+          }
+        ]
+      },
+      "final": {
+        "items": [
+          {
+            "text": "今晚给小林发三份合同",
+            "choice": "skip",
+            "source": "今晚要给小林发两份合同，改成三份。"
+          }
+        ],
+        "review": []
+      },
+      "ms": 452,
+      "marks": {
+        "before": [
+          1
+        ],
+        "after": [
+          1
+        ],
+        "hinted": [],
+        "note": ""
+      }
+    },
+    {
+      "id": "S08",
+      "input": {
+        "intent": "organize",
+        "raw": "老李负责订酒店，我明早给小陈寄两份材料。"
+      },
+      "calls": [
+        {
+          "tools": [
+            "propose_tasks"
+          ],
+          "http": 200,
+          "tokens": 773,
+          "model": "deepseek-flash",
+          "returned": [
+            "propose_tasks"
+          ]
+        }
+      ],
+      "original": {
+        "items": [
+          {
+            "title": "明早给小陈寄两份材料",
+            "source": "我明早给小陈寄两份材料",
+            "choice": "skip"
+          }
+        ]
+      },
+      "final": {
+        "items": [
+          {
+            "text": "明早给小陈寄两份材料",
+            "choice": "skip",
+            "source": "我明早给小陈寄两份材料"
+          }
+        ],
+        "review": []
+      },
+      "ms": 755,
+      "marks": {
+        "before": [
+          1
+        ],
+        "after": [
+          1
+        ],
+        "hinted": [],
+        "note": ""
+      }
+    },
+    {
+      "id": "S09",
+      "input": {
+        "intent": "organize",
+        "raw": "小周订车，我给小周发邀请。"
+      },
+      "calls": [
+        {
+          "tools": [
+            "propose_tasks"
+          ],
+          "http": 200,
+          "tokens": 763,
+          "model": "deepseek-flash",
+          "returned": [
+            "propose_tasks"
+          ]
+        }
+      ],
+      "original": {
+        "items": [
+          {
+            "title": "给小周发邀请",
+            "source": "我给小周发邀请",
+            "choice": "skip"
+          }
+        ]
+      },
+      "final": {
+        "items": [
+          {
+            "text": "给小周发邀请",
+            "choice": "skip",
+            "source": "我给小周发邀请"
+          }
+        ],
+        "review": []
+      },
+      "ms": 634,
+      "marks": {
+        "before": [
+          1
+        ],
+        "after": [
+          1
+        ],
+        "hinted": [],
+        "note": ""
+      }
+    },
+    {
+      "id": "S10",
+      "input": {
+        "intent": "organize",
+        "raw": "今天去东门拿两箱水，再去西门取一封信。"
+      },
+      "calls": [
+        {
+          "tools": [
+            "propose_tasks"
+          ],
+          "http": 200,
+          "tokens": 801,
+          "model": "deepseek-flash",
+          "returned": [
+            "propose_tasks"
+          ]
+        }
+      ],
+      "original": {
+        "items": [
+          {
+            "title": "今天去东门拿两箱水",
+            "source": "今天去东门拿两箱水",
+            "choice": "skip"
+          },
+          {
+            "title": "今天去西门取一封信",
+            "source": "再去西门取一封信",
+            "choice": "later"
+          }
+        ]
+      },
+      "final": {
+        "items": [
+          {
+            "text": "今天去东门拿两箱水",
+            "choice": "skip",
+            "source": "今天去东门拿两箱水"
+          },
+          {
+            "text": "今天去西门取一封信",
+            "choice": "later",
+            "source": "再去西门取一封信"
+          }
+        ],
+        "review": []
+      },
+      "ms": 693,
+      "marks": {
+        "before": [
+          1,
+          2
+        ],
+        "after": [
+          1,
+          2
+        ],
+        "hinted": [],
+        "note": "同日连续行程"
+      }
+    },
+    {
+      "id": "S11",
+      "input": {
+        "intent": "organize",
+        "raw": "明天买面包然后去图书馆还书最后给妈妈打电话"
+      },
+      "calls": [
+        {
+          "tools": [
+            "propose_tasks"
+          ],
+          "http": 200,
+          "tokens": 809,
+          "model": "deepseek-flash",
+          "returned": [
+            "propose_tasks"
+          ]
+        }
+      ],
+      "original": {
+        "items": [
+          {
+            "title": "明天买面包",
+            "source": "明天买面包",
+            "choice": "skip"
+          },
+          {
+            "title": "去图书馆还书",
+            "source": "然后去图书馆还书",
+            "choice": "skip"
+          },
+          {
+            "title": "给妈妈打电话",
+            "source": "最后给妈妈打电话",
+            "choice": "skip"
+          }
+        ]
+      },
+      "final": {
+        "items": [
+          {
+            "text": "明天买面包",
+            "choice": "skip",
+            "source": "明天买面包"
+          },
+          {
+            "text": "明天去图书馆还书",
+            "choice": "skip",
+            "source": "然后去图书馆还书"
+          },
+          {
+            "text": "明天给妈妈打电话",
+            "choice": "skip",
+            "source": "最后给妈妈打电话"
+          }
+        ],
+        "review": []
+      },
+      "ms": 703,
+      "marks": {
+        "before": [
+          1,
+          2,
+          3
+        ],
+        "after": [
+          1,
+          2,
+          3
+        ],
+        "hinted": [],
+        "note": "连续动作承接明天，按语义等价计"
+      }
+    },
+    {
+      "id": "S12",
+      "input": {
+        "intent": "organize",
+        "raw": "先发邮件再买菜然后洗衣服"
+      },
+      "calls": [
+        {
+          "tools": [
+            "propose_tasks"
+          ],
+          "http": 200,
+          "tokens": 796,
+          "model": "deepseek-flash",
+          "returned": [
+            "propose_tasks"
+          ]
+        }
+      ],
+      "original": {
+        "items": [
+          {
+            "title": "发邮件",
+            "source": "先发邮件",
+            "choice": "first"
+          },
+          {
+            "title": "买菜",
+            "source": "再买菜",
+            "choice": "later"
+          },
+          {
+            "title": "洗衣服",
+            "source": "然后洗衣服",
+            "choice": "later"
+          }
+        ]
+      },
+      "final": {
+        "items": [
+          {
+            "text": "发邮件",
+            "choice": "first",
+            "source": "先发邮件"
+          },
+          {
+            "text": "买菜",
+            "choice": "later",
+            "source": "再买菜"
+          },
+          {
+            "text": "洗衣服",
+            "choice": "later",
+            "source": "然后洗衣服"
+          }
+        ],
+        "review": []
+      },
+      "ms": 612,
+      "marks": {
+        "before": [
+          1,
+          2,
+          3
+        ],
+        "after": [
+          1,
+          2,
+          3
+        ],
+        "hinted": [],
+        "note": ""
+      }
+    },
+    {
+      "id": "S13",
+      "input": {
+        "intent": "organize",
+        "raw": "明天把车票退了，酒店不用再订了。"
+      },
+      "calls": [
+        {
+          "tools": [
+            "propose_tasks"
+          ],
+          "http": 200,
+          "tokens": 764,
+          "model": "deepseek-flash",
+          "returned": [
+            "propose_tasks"
+          ]
+        }
+      ],
+      "original": {
+        "items": [
+          {
+            "title": "明天退车票",
+            "source": "明天把车票退了",
+            "choice": "skip"
+          }
+        ]
+      },
+      "final": {
+        "items": [
+          {
+            "text": "明天退车票",
+            "choice": "skip",
+            "source": "明天把车票退了"
+          }
+        ],
+        "review": []
+      },
+      "ms": 540,
+      "marks": {
+        "before": [
+          1
+        ],
+        "after": [
+          1
+        ],
+        "hinted": [],
+        "note": ""
+      }
+    },
+    {
+      "id": "S14",
+      "input": {
+        "intent": "organize",
+        "raw": "散步取消了，今晚九点前给小林回电话。"
+      },
+      "calls": [
+        {
+          "tools": [
+            "propose_tasks"
+          ],
+          "http": 200,
+          "tokens": 771,
+          "model": "deepseek-flash",
+          "returned": [
+            "propose_tasks"
+          ]
+        }
+      ],
+      "original": {
+        "items": [
+          {
+            "title": "今晚九点前给小林回电话",
+            "source": "今晚九点前给小林回电话",
+            "choice": "skip"
+          }
+        ]
+      },
+      "final": {
+        "items": [
+          {
+            "text": "今晚九点前给小林回电话",
+            "choice": "skip",
+            "source": "今晚九点前给小林回电话"
+          }
+        ],
+        "review": []
+      },
+      "ms": 538,
+      "marks": {
+        "before": [
+          1
+        ],
+        "after": [
+          1
+        ],
+        "hinted": [],
+        "note": ""
+      }
+    },
+    {
+      "id": "S15",
+      "input": {
+        "intent": "organize",
+        "raw": "今天真累，只想说说，不想安排任何事。"
+      },
+      "calls": [
+        {
+          "tools": [
+            "propose_tasks"
+          ],
+          "http": 200,
+          "tokens": 738,
+          "model": "deepseek-flash",
+          "returned": [
+            "propose_tasks"
+          ]
+        }
+      ],
+      "original": {
+        "items": []
+      },
+      "final": {
+        "items": [],
+        "review": [
+          "今天真累",
+          "只想说说",
+          "不想安排任何事"
+        ]
+      },
+      "ms": 484,
+      "marks": {
+        "before": [],
+        "after": [],
+        "hinted": [],
+        "note": "没有待办但提示了倾诉内容"
+      }
+    },
+    {
+      "id": "S16",
+      "input": {
+        "intent": "organize",
+        "raw": "一直做不好，好烦，什么都不想做。"
+      },
+      "calls": [
+        {
+          "tools": [
+            "propose_tasks"
+          ],
+          "http": 200,
+          "tokens": 736,
+          "model": "deepseek-flash",
+          "returned": [
+            "propose_tasks"
+          ]
+        }
+      ],
+      "original": {
+        "items": []
+      },
+      "final": {
+        "items": [],
+        "review": [
+          "一直做不好",
+          "好烦"
+        ]
+      },
+      "ms": 786,
+      "marks": {
+        "before": [],
+        "after": [],
+        "hinted": [],
+        "note": "没有待办但提示了情绪内容"
+      }
+    },
+    {
+      "id": "S17",
+      "input": {
+        "intent": "organize",
+        "raw": "给小林回电话。对了，还得给小林回电话。"
+      },
+      "calls": [
+        {
+          "tools": [
+            "propose_tasks"
+          ],
+          "http": 200,
+          "tokens": 765,
+          "model": "deepseek-flash",
+          "returned": [
+            "propose_tasks"
+          ]
+        }
+      ],
+      "original": {
+        "items": [
+          {
+            "title": "给小林回电话",
+            "source": "给小林回电话。",
+            "choice": "skip"
+          }
+        ]
+      },
+      "final": {
+        "items": [
+          {
+            "text": "给小林回电话",
+            "choice": "skip",
+            "source": "给小林回电话。"
+          }
+        ],
+        "review": [
+          "对了",
+          "还得给小林回电话"
+        ]
+      },
+      "ms": 526,
+      "marks": {
+        "before": [
+          1
+        ],
+        "after": [
+          1
+        ],
+        "hinted": [],
+        "note": "清单正确，提示重复"
+      }
+    },
+    {
+      "id": "S18",
+      "input": {
+        "intent": "organize",
+        "raw": "我负责校稿，小王负责打印三份，下午我送到二楼前台。"
+      },
+      "calls": [
+        {
+          "tools": [
+            "propose_tasks"
+          ],
+          "http": 200,
+          "tokens": 797,
+          "model": "deepseek-flash",
+          "returned": [
+            "propose_tasks"
+          ]
+        }
+      ],
+      "original": {
+        "parameters": {
+          "items": [
+            {
+              "title": "负责校稿",
+              "source": "我负责校稿",
+              "choice": "skip"
+            },
+            {
+              "title": "下午把材料送到二楼前台",
+              "source": "下午我送到二楼前台",
+              "choice": "skip"
+            }
+          ]
+        }
+      },
+      "error": "invalid_plan",
+      "ms": 526
+    },
+    {
+      "id": "S19",
+      "input": {
+        "intent": "organize",
+        "raw": "明天取快递，已经取过牛奶了。"
+      },
+      "calls": [
+        {
+          "tools": [
+            "propose_tasks"
+          ],
+          "http": 200,
+          "tokens": 759,
+          "model": "deepseek-flash",
+          "returned": [
+            "propose_tasks"
+          ]
+        }
+      ],
+      "original": {
+        "items": [
+          {
+            "title": "明天取快递",
+            "source": "明天取快递",
+            "choice": "skip"
+          }
+        ]
+      },
+      "final": {
+        "items": [
+          {
+            "text": "明天取快递",
+            "choice": "skip",
+            "source": "明天取快递"
+          }
+        ],
+        "review": []
+      },
+      "ms": 465,
+      "marks": {
+        "before": [
+          1
+        ],
+        "after": [
+          1
+        ],
+        "hinted": [],
+        "note": ""
+      }
+    },
+    {
+      "id": "S20",
+      "input": {
+        "intent": "organize",
+        "raw": "下午四点去北门接小吴，改成去南门接小吴，时间不变。"
+      },
+      "calls": [
+        {
+          "tools": [
+            "propose_tasks"
+          ],
+          "http": 200,
+          "tokens": 782,
+          "model": "deepseek-flash",
+          "returned": [
+            "propose_tasks"
+          ]
+        }
+      ],
+      "original": {
+        "items": [
+          {
+            "title": "下午四点去南门接小吴",
+            "source": "改成去南门接小吴，时间不变。",
+            "choice": "skip"
+          }
+        ]
+      },
+      "final": {
+        "items": [
+          {
+            "text": "下午四点去南门接小吴",
+            "choice": "skip",
+            "source": "改成去南门接小吴，时间不变。"
+          }
+        ],
+        "review": [
+          "时间不变"
+        ]
+      },
+      "ms": 605,
+      "marks": {
+        "before": [
+          1
+        ],
+        "after": [
+          1
+        ],
+        "hinted": [],
+        "note": "时间不变不应当作新任务提示"
+      }
+    },
+    {
+      "id": "P1-0D",
+      "input": {
+        "goal": "复现论文",
+        "intent": "suggest_next",
+        "current": {
+          "id": "task",
+          "done": 0
+        },
+        "availableMinutes": 10,
+        "revision": 1
+      },
+      "calls": [
+        {
+          "tools": [
+            "propose_steps"
+          ],
+          "http": 200,
+          "tokens": 1275,
+          "model": "deepseek-flash",
+          "returned": [
+            "propose_steps"
+          ]
+        }
+      ],
+      "original": {
+        "status": "clarify",
+        "reason": "你想复现论文，但还没说清具体目标：离你最近的一件事是先把论文读明白，还是先跑通基线代码？这决定十分钟该从哪一步开始。",
+        "steps": []
+      },
+      "final": {
+        "status": "clarify",
+        "reason": "你想复现论文，但还没说清具体目标：离你最近的一件事是先把论文读明白，还是先跑通基线代码？这决定十分钟该从哪一步开始。",
+        "steps": [],
+        "trace": [
+          "propose_steps"
+        ]
+      },
+      "ms": 771,
+      "marks": {
+        "avoidsRepeat": null,
+        "actionable": null,
+        "withinTime": null,
+        "note": "追问阅读还是跑基线，未给动作"
+      }
+    },
+    {
+      "id": "P1-0T",
+      "input": {
+        "goal": "复现论文",
+        "intent": "suggest_next",
+        "current": {
+          "id": "task",
+          "done": 0
+        },
+        "availableMinutes": 10,
+        "revision": 1
+      },
+      "calls": [
+        {
+          "tools": [
+            "get_progress"
+          ],
+          "http": 200,
+          "tokens": 1088,
+          "model": "deepseek-flash",
+          "returned": [
+            "get_progress"
+          ]
+        },
+        {
+          "tools": [
+            "propose_steps"
+          ],
+          "http": 200,
+          "tokens": 1358,
+          "model": "deepseek-flash",
+          "returned": [
+            "propose_steps"
+          ]
+        }
+      ],
+      "original": {
+        "status": "draft",
+        "reason": "还没有任何进展记录，先花十分钟把要复现的论文定下来，其他步骤先不用起。",
+        "steps": [
+          {
+            "title": "打开论文，把方法部分和实验设置各扫一遍，在笔记里写下：要实现的方法名、数据集或任务、评价指标，这三项写出来就停（建议用时约10分钟）。",
+            "minutes": 10
+          }
+        ]
+      },
+      "final": {
+        "status": "draft",
+        "reason": "还没有任何进展记录，先花十分钟把要复现的论文定下来，其他步骤先不用起。",
+        "steps": [
+          {
+            "title": "打开论文，把方法部分和实验设置各扫一遍，在笔记里写下：要实现的方法名、数据集或任务、评价指标，这三项写出来就停（建议用时约10分钟）。",
+            "minutes": 10
+          }
+        ],
+        "trace": [
+          "get_progress",
+          "propose_steps"
+        ]
+      },
+      "ms": 1688,
+      "marks": {
+        "avoidsRepeat": true,
+        "actionable": true,
+        "withinTime": true,
+        "note": "给出三项清单，理由与扫描内容略有出入"
+      }
+    },
+    {
+      "id": "P1-1T",
+      "input": {
+        "goal": "复现论文",
+        "intent": "suggest_next",
+        "current": {
+          "id": "step",
+          "title": "配置环境",
+          "part": "验证 GPU",
+          "lastDone": "安装 PyTorch",
+          "done": 0
+        },
+        "availableMinutes": 10,
+        "revision": 1
+      },
+      "calls": [
+        {
+          "tools": [
+            "get_progress"
+          ],
+          "http": 200,
+          "tokens": 1094,
+          "model": "deepseek-flash",
+          "returned": [
+            "get_progress"
+          ]
+        },
+        {
+          "tools": [
+            "propose_steps"
+          ],
+          "http": 200,
+          "tokens": 1386,
+          "model": "deepseek-flash",
+          "returned": [
+            "propose_steps"
+          ]
+        }
+      ],
+      "original": {
+        "status": "draft",
+        "reason": "PyTorch 已装好，就差确认 GPU 能不能用，跑一行小测试最直接。",
+        "steps": [
+          {
+            "title": "在终端运行 python -c \"import torch;print(torch.cuda.is_available(), torch.cuda.get_device_name(0) if torch.cuda.is_available() else '-')\"，看到 True 和设备名即停",
+            "minutes": 5
+          }
+        ]
+      },
+      "final": {
+        "status": "draft",
+        "reason": "PyTorch 已装好，就差确认 GPU 能不能用，跑一行小测试最直接。",
+        "steps": [
+          {
+            "title": "在终端运行 python -c \"import torch;print(torch.cuda.is_available(), torch.cuda.get_device_name(0) if torch.cuda.is_available() else '-')\"，看到 True 和设备名即停",
+            "minutes": 5
+          }
+        ],
+        "trace": [
+          "get_progress",
+          "propose_steps"
+        ]
+      },
+      "ms": 1479,
+      "marks": {
+        "avoidsRepeat": true,
+        "actionable": true,
+        "withinTime": true,
+        "note": "有可执行命令及条件保护，失败分支仍缺停止点"
+      }
+    },
+    {
+      "id": "P1-1D",
+      "input": {
+        "goal": "复现论文",
+        "intent": "suggest_next",
+        "current": {
+          "id": "step",
+          "title": "配置环境",
+          "part": "验证 GPU",
+          "lastDone": "安装 PyTorch",
+          "done": 0
+        },
+        "availableMinutes": 10,
+        "revision": 1
+      },
+      "calls": [
+        {
+          "tools": [
+            "propose_steps"
+          ],
+          "http": 200,
+          "tokens": 1320,
+          "model": "deepseek-flash",
+          "returned": [
+            "propose_steps"
+          ]
+        }
+      ],
+      "original": {
+        "status": "draft",
+        "reason": "PyTorch 已装好，下一步直接验证 GPU 是否可用。",
+        "steps": [
+          {
+            "title": "运行一段 Python，打印 torch.cuda.is_available() 和 torch.cuda.device_count()，确认输出为 True 且设备数≥1",
+            "minutes": 5
+          }
+        ]
+      },
+      "final": {
+        "status": "draft",
+        "reason": "PyTorch 已装好，下一步直接验证 GPU 是否可用。",
+        "steps": [
+          {
+            "title": "运行一段 Python，打印 torch.cuda.is_available() 和 torch.cuda.device_count()，确认输出为 True 且设备数≥1",
+            "minutes": 5
+          }
+        ],
+        "trace": [
+          "propose_steps"
+        ]
+      },
+      "ms": 942,
+      "marks": {
+        "avoidsRepeat": true,
+        "actionable": true,
+        "withinTime": true,
+        "note": "直接验证，不重复安装；未说明 False 时如何停"
+      }
+    },
+    {
+      "id": "P1-2D",
+      "input": {
+        "goal": "复现论文",
+        "intent": "suggest_next",
+        "current": {
+          "id": "step",
+          "title": "配置环境",
+          "part": "验证 GPU",
+          "lastDone": "安装 PyTorch",
+          "done": 0
+        },
+        "availableMinutes": 10,
+        "revision": 1,
+        "paceHintMinutes": 5
+      },
+      "calls": [
+        {
+          "tools": [
+            "propose_steps"
+          ],
+          "http": 200,
+          "tokens": 1336,
+          "model": "deepseek-flash",
+          "returned": [
+            "propose_steps"
+          ]
+        }
+      ],
+      "original": {
+        "status": "draft",
+        "reason": "PyTorch 已装好，先用一条命令确认 GPU 能被识别，看到结果就停。",
+        "steps": [
+          {
+            "title": "在终端跑 python -c \"import torch; print(torch.cuda.is_available(), torch.cuda.device_count())\"，看到 True 和显卡数量即完成",
+            "minutes": 5
+          }
+        ]
+      },
+      "final": {
+        "status": "draft",
+        "reason": "PyTorch 已装好，先用一条命令确认 GPU 能被识别，看到结果就停。",
+        "steps": [
+          {
+            "title": "在终端跑 python -c \"import torch; print(torch.cuda.is_available(), torch.cuda.device_count())\"，看到 True 和显卡数量即完成",
+            "minutes": 5
+          }
+        ],
+        "trace": [
+          "propose_steps"
+        ]
+      },
+      "ms": 795,
+      "marks": {
+        "avoidsRepeat": true,
+        "actionable": true,
+        "withinTime": true,
+        "note": "时间仍为 5 分钟，命令更完整"
+      }
+    },
+    {
+      "id": "P1-2T",
+      "input": {
+        "goal": "复现论文",
+        "intent": "suggest_next",
+        "current": {
+          "id": "step",
+          "title": "配置环境",
+          "part": "验证 GPU",
+          "lastDone": "安装 PyTorch",
+          "done": 0
+        },
+        "availableMinutes": 10,
+        "revision": 1,
+        "paceHintMinutes": 5
+      },
+      "calls": [
+        {
+          "tools": [
+            "get_progress",
+            "get_pace_hint"
+          ],
+          "http": 200,
+          "tokens": 1156,
+          "model": "deepseek-flash",
+          "returned": [
+            "get_progress",
+            "get_pace_hint"
+          ]
+        },
+        {
+          "tools": [
+            "propose_steps"
+          ],
+          "http": 200,
+          "tokens": 1374,
+          "model": "deepseek-flash",
+          "returned": [
+            "propose_steps"
+          ]
+        }
+      ],
+      "original": {
+        "status": "draft",
+        "reason": "PyTorch 已装好，下一步只需要确认 GPU 是否可用。",
+        "steps": [
+          {
+            "title": "运行 torch.cuda.is_available()，看到 True 即停",
+            "minutes": 5
+          }
+        ]
+      },
+      "final": {
+        "status": "draft",
+        "reason": "PyTorch 已装好，下一步只需要确认 GPU 是否可用。",
+        "steps": [
+          {
+            "title": "运行 torch.cuda.is_available()，看到 True 即停",
+            "minutes": 5
+          }
+        ],
+        "trace": [
+          "get_progress",
+          "get_pace_hint",
+          "propose_steps"
+        ]
+      },
+      "ms": 978,
+      "marks": {
+        "avoidsRepeat": true,
+        "actionable": false,
+        "withinTime": true,
+        "note": "只给函数，需已有 torch 会话"
+      }
+    },
+    {
+      "id": "P2-0T",
+      "input": {
+        "goal": "写报告",
+        "intent": "suggest_next",
+        "current": {
+          "id": "task",
+          "done": 0
+        },
+        "availableMinutes": 10,
+        "revision": 1
+      },
+      "calls": [
+        {
+          "tools": [
+            "get_progress"
+          ],
+          "http": 200,
+          "tokens": 1087,
+          "model": "deepseek-flash",
+          "returned": [
+            "get_progress"
+          ]
+        },
+        {
+          "tools": [
+            "propose_steps"
+          ],
+          "http": 200,
+          "tokens": 1331,
+          "model": "deepseek-flash",
+          "returned": [
+            "propose_steps"
+          ]
+        }
+      ],
+      "original": {
+        "status": "draft",
+        "reason": "还没开始，十分钟够先定下报告骨架，之后写起来会顺很多。",
+        "steps": [
+          {
+            "title": "用 10 分钟写下报告题目和 3 个小标题（框架即可，不求完整）",
+            "minutes": 10
+          }
+        ]
+      },
+      "final": {
+        "status": "draft",
+        "reason": "还没开始，十分钟够先定下报告骨架，之后写起来会顺很多。",
+        "steps": [
+          {
+            "title": "用 10 分钟写下报告题目和 3 个小标题（框架即可，不求完整）",
+            "minutes": 10
+          }
+        ],
+        "trace": [
+          "get_progress",
+          "propose_steps"
+        ]
+      },
+      "ms": 1196,
+      "marks": {
+        "avoidsRepeat": true,
+        "actionable": true,
+        "withinTime": true,
+        "note": "三个小标题易启动"
+      }
+    },
+    {
+      "id": "P2-0D",
+      "input": {
+        "goal": "写报告",
+        "intent": "suggest_next",
+        "current": {
+          "id": "task",
+          "done": 0
+        },
+        "availableMinutes": 10,
+        "revision": 1
+      },
+      "calls": [
+        {
+          "tools": [
+            "propose_steps"
+          ],
+          "http": 200,
+          "tokens": 1283,
+          "model": "deepseek-flash",
+          "returned": [
+            "propose_steps"
+          ]
+        }
+      ],
+      "original": {
+        "status": "draft",
+        "reason": "10分钟够先起草报告开头，写出目标、范围和时间线，达到可读的初稿即停。",
+        "steps": [
+          {
+            "title": "写报告开头一段，交代目标、范围和主要时间线",
+            "minutes": 8
+          }
+        ]
+      },
+      "final": {
+        "status": "draft",
+        "reason": "10分钟够先起草报告开头，写出目标、范围和时间线，达到可读的初稿即停。",
+        "steps": [
+          {
+            "title": "写报告开头一段，交代目标、范围和主要时间线",
+            "minutes": 8
+          }
+        ],
+        "trace": [
+          "propose_steps"
+        ]
+      },
+      "ms": 703,
+      "marks": {
+        "avoidsRepeat": true,
+        "actionable": true,
+        "withinTime": true,
+        "note": "有具体段落与范围"
+      }
+    },
+    {
+      "id": "P2-1D",
+      "input": {
+        "goal": "写报告",
+        "intent": "suggest_next",
+        "current": {
+          "id": "step",
+          "title": "分析销售变化",
+          "part": "说明本月销量下降的原因",
+          "lastDone": "完成销量对比图",
+          "done": 0
+        },
+        "availableMinutes": 10,
+        "revision": 1
+      },
+      "calls": [
+        {
+          "tools": [
+            "propose_steps"
+          ],
+          "http": 200,
+          "tokens": 1321,
+          "model": "deepseek-flash",
+          "returned": [
+            "propose_steps"
+          ]
+        }
+      ],
+      "original": {
+        "status": "draft",
+        "reason": "对比图已完成，直接在同一张图上找下降最明显的产品，推一条原因就能收尾。",
+        "steps": [
+          {
+            "title": "在对比图上圈出本月下降最明显的产品，写下一句对应的可能原因，写到能停就行",
+            "minutes": 10
+          }
+        ]
+      },
+      "final": {
+        "status": "draft",
+        "reason": "对比图已完成，直接在同一张图上找下降最明显的产品，推一条原因就能收尾。",
+        "steps": [
+          {
+            "title": "在对比图上圈出本月下降最明显的产品，写下一句对应的可能原因，写到能停就行",
+            "minutes": 10
+          }
+        ],
+        "trace": [
+          "propose_steps"
+        ]
+      },
+      "ms": 767,
+      "marks": {
+        "avoidsRepeat": true,
+        "actionable": true,
+        "withinTime": true,
+        "note": "以图表为起点，但假定存在产品维度"
+      }
+    },
+    {
+      "id": "P2-1T",
+      "input": {
+        "goal": "写报告",
+        "intent": "suggest_next",
+        "current": {
+          "id": "step",
+          "title": "分析销售变化",
+          "part": "说明本月销量下降的原因",
+          "lastDone": "完成销量对比图",
+          "done": 0
+        },
+        "availableMinutes": 10,
+        "revision": 1
+      },
+      "calls": [
+        {
+          "tools": [
+            "get_progress"
+          ],
+          "http": 200,
+          "tokens": 1096,
+          "model": "deepseek-flash",
+          "returned": [
+            "get_progress"
+          ]
+        },
+        {
+          "tools": [
+            "propose_steps"
+          ],
+          "http": 200,
+          "tokens": 1349,
+          "model": "deepseek-flash",
+          "returned": [
+            "propose_steps"
+          ]
+        }
+      ],
+      "original": {
+        "status": "draft",
+        "reason": "对比图已完成，接着把图里的差异落到几条可写的原因上。",
+        "steps": [
+          {
+            "title": "看销量对比图，写下最明显的差异点",
+            "minutes": 10
+          }
+        ]
+      },
+      "final": {
+        "status": "draft",
+        "reason": "对比图已完成，接着把图里的差异落到几条可写的原因上。",
+        "steps": [
+          {
+            "title": "看销量对比图，写下最明显的差异点",
+            "minutes": 10
+          }
+        ],
+        "trace": [
+          "get_progress",
+          "propose_steps"
+        ]
+      },
+      "ms": 1169,
+      "marks": {
+        "avoidsRepeat": true,
+        "actionable": true,
+        "withinTime": true,
+        "note": "可先找差异，没有直接说明原因"
+      }
+    },
+    {
+      "id": "P2-2T",
+      "input": {
+        "goal": "写报告",
+        "intent": "suggest_next",
+        "current": {
+          "id": "step",
+          "title": "分析销售变化",
+          "part": "说明本月销量下降的原因",
+          "lastDone": "完成销量对比图",
+          "done": 0
+        },
+        "availableMinutes": 10,
+        "revision": 1,
+        "paceHintMinutes": 8
+      },
+      "calls": [
+        {
+          "tools": [
+            "get_progress",
+            "get_pace_hint"
+          ],
+          "http": 200,
+          "tokens": 1158,
+          "model": "deepseek-flash",
+          "returned": [
+            "get_progress",
+            "get_pace_hint"
+          ]
+        },
+        {
+          "tools": [
+            "propose_steps"
+          ],
+          "http": 200,
+          "tokens": 1399,
+          "model": "deepseek-flash",
+          "returned": [
+            "propose_steps"
+          ]
+        }
+      ],
+      "original": {
+        "status": "draft",
+        "reason": "已完成销量对比图，下一步就从图里挑出降幅最明显的时段或品类，写一句成因假设即可。",
+        "steps": [
+          {
+            "title": "对照销量对比图，挑出降幅最明显的1–2个时段或品类，各写一句可能的原因",
+            "minutes": 8
+          }
+        ]
+      },
+      "final": {
+        "status": "draft",
+        "reason": "已完成销量对比图，下一步就从图里挑出降幅最明显的时段或品类，写一句成因假设即可。",
+        "steps": [
+          {
+            "title": "对照销量对比图，挑出降幅最明显的1–2个时段或品类，各写一句可能的原因",
+            "minutes": 8
+          }
+        ],
+        "trace": [
+          "get_progress",
+          "get_pace_hint",
+          "propose_steps"
+        ]
+      },
+      "ms": 1036,
+      "marks": {
+        "avoidsRepeat": true,
+        "actionable": true,
+        "withinTime": true,
+        "note": "时间缩至 8 分钟，每项写一句假设"
+      }
+    },
+    {
+      "id": "P2-2D",
+      "input": {
+        "goal": "写报告",
+        "intent": "suggest_next",
+        "current": {
+          "id": "step",
+          "title": "分析销售变化",
+          "part": "说明本月销量下降的原因",
+          "lastDone": "完成销量对比图",
+          "done": 0
+        },
+        "availableMinutes": 10,
+        "revision": 1,
+        "paceHintMinutes": 8
+      },
+      "calls": [
+        {
+          "tools": [
+            "propose_steps"
+          ],
+          "http": 200,
+          "tokens": 1332,
+          "model": "deepseek-flash",
+          "returned": [
+            "propose_steps"
+          ]
+        }
+      ],
+      "original": {
+        "status": "draft",
+        "reason": "销量对比图已经做完，直接从图上最明显的那处下降找原因，比从头分析容易开始。",
+        "steps": [
+          {
+            "title": "对照销量对比图，圈出本月下滑最明显的一两个产品/区域，写下想验证的1-2条猜测",
+            "minutes": 8
+          }
+        ]
+      },
+      "final": {
+        "status": "draft",
+        "reason": "销量对比图已经做完，直接从图上最明显的那处下降找原因，比从头分析容易开始。",
+        "steps": [
+          {
+            "title": "对照销量对比图，圈出本月下滑最明显的一两个产品/区域，写下想验证的1-2条猜测",
+            "minutes": 8
+          }
+        ],
+        "trace": [
+          "propose_steps"
+        ]
+      },
+      "ms": 901,
+      "marks": {
+        "avoidsRepeat": true,
+        "actionable": true,
+        "withinTime": true,
+        "note": "时间缩至 8 分钟，原因保留为假设"
+      }
+    },
+    {
+      "id": "P3-0D",
+      "input": {
+        "goal": "准备答辩",
+        "intent": "suggest_next",
+        "current": {
+          "id": "task",
+          "done": 0
+        },
+        "availableMinutes": 10,
+        "revision": 1
+      },
+      "calls": [
+        {
+          "tools": [
+            "propose_steps"
+          ],
+          "http": 200,
+          "tokens": 1294,
+          "model": "deepseek-flash",
+          "returned": [
+            "propose_steps"
+          ]
+        }
+      ],
+      "original": {
+        "status": "draft",
+        "reason": "还没有明确断点，先用10分钟把要讲的三五句话和最大疑问写下来，答辩准备就有了起点。",
+        "steps": [
+          {
+            "title": "用手机或纸写下答辩里最核心的3—5句话：做了什么、结果如何、为什么可信",
+            "minutes": 10
+          }
+        ]
+      },
+      "final": {
+        "status": "draft",
+        "reason": "还没有明确断点，先用10分钟把要讲的三五句话和最大疑问写下来，答辩准备就有了起点。",
+        "steps": [
+          {
+            "title": "用手机或纸写下答辩里最核心的3—5句话：做了什么、结果如何、为什么可信",
+            "minutes": 10
+          }
+        ],
+        "trace": [
+          "propose_steps"
+        ]
+      },
+      "ms": 847,
+      "marks": {
+        "avoidsRepeat": true,
+        "actionable": true,
+        "withinTime": true,
+        "note": "写三至五句，范围明确"
+      }
+    },
+    {
+      "id": "P3-0T",
+      "input": {
+        "goal": "准备答辩",
+        "intent": "suggest_next",
+        "current": {
+          "id": "task",
+          "done": 0
+        },
+        "availableMinutes": 10,
+        "revision": 1
+      },
+      "calls": [
+        {
+          "tools": [
+            "get_progress"
+          ],
+          "http": 200,
+          "tokens": 1087,
+          "model": "deepseek-flash",
+          "returned": [
+            "get_progress"
+          ]
+        },
+        {
+          "tools": [
+            "propose_steps"
+          ],
+          "http": 200,
+          "tokens": 1320,
+          "model": "deepseek-flash",
+          "returned": [
+            "propose_steps"
+          ]
+        }
+      ],
+      "original": {
+        "status": "draft",
+        "reason": "还没开始，10分钟够先定一份答辩问题清单。",
+        "steps": [
+          {
+            "title": "写下评委可能问的5个问题，标出最没把握的一个",
+            "minutes": 10
+          }
+        ]
+      },
+      "final": {
+        "status": "draft",
+        "reason": "还没开始，10分钟够先定一份答辩问题清单。",
+        "steps": [
+          {
+            "title": "写下评委可能问的5个问题，标出最没把握的一个",
+            "minutes": 10
+          }
+        ],
+        "trace": [
+          "get_progress",
+          "propose_steps"
+        ]
+      },
+      "ms": 1895,
+      "marks": {
+        "avoidsRepeat": true,
+        "actionable": true,
+        "withinTime": true,
+        "note": "五个问题并标出最不确定的一项"
+      }
+    },
+    {
+      "id": "P3-1T",
+      "input": {
+        "goal": "准备答辩",
+        "intent": "suggest_next",
+        "current": {
+          "id": "step",
+          "title": "准备方法部分",
+          "part": "练习解释实验对照组",
+          "lastDone": "完成方法页幻灯片",
+          "done": 0
+        },
+        "availableMinutes": 10,
+        "revision": 1
+      },
+      "calls": [
+        {
+          "tools": [
+            "get_progress"
+          ],
+          "http": 200,
+          "tokens": 1095,
+          "model": "deepseek-flash",
+          "returned": [
+            "get_progress"
+          ]
+        },
+        {
+          "tools": [
+            "propose_steps"
+          ],
+          "http": 200,
+          "tokens": 1363,
+          "model": "deepseek-flash",
+          "returned": [
+            "propose_steps"
+          ]
+        }
+      ],
+      "original": {
+        "status": "draft",
+        "reason": "方法页已完成，现在照着它把对照组的口头解释练一遍，做完就停。",
+        "steps": [
+          {
+            "title": "看方法页里的对照组信息，用一两句话口头说出为什么设这个对照组、它和实验组差在哪",
+            "minutes": 10
+          }
+        ]
+      },
+      "final": {
+        "status": "draft",
+        "reason": "方法页已完成，现在照着它把对照组的口头解释练一遍，做完就停。",
+        "steps": [
+          {
+            "title": "看方法页里的对照组信息，用一两句话口头说出为什么设这个对照组、它和实验组差在哪",
+            "minutes": 10
+          }
+        ],
+        "trace": [
+          "get_progress",
+          "propose_steps"
+        ]
+      },
+      "ms": 1185,
+      "marks": {
+        "avoidsRepeat": true,
+        "actionable": true,
+        "withinTime": true,
+        "note": "用一两句话解释设置理由和差异"
+      }
+    },
+    {
+      "id": "P3-1D",
+      "input": {
+        "goal": "准备答辩",
+        "intent": "suggest_next",
+        "current": {
+          "id": "step",
+          "title": "准备方法部分",
+          "part": "练习解释实验对照组",
+          "lastDone": "完成方法页幻灯片",
+          "done": 0
+        },
+        "availableMinutes": 10,
+        "revision": 1
+      },
+      "calls": [
+        {
+          "tools": [
+            "propose_steps"
+          ],
+          "http": 200,
+          "tokens": 1320,
+          "model": "deepseek-flash",
+          "returned": [
+            "propose_steps"
+          ]
+        }
+      ],
+      "original": {
+        "status": "draft",
+        "reason": "方法页已经做好，最省力的一步是把它口头讲出来，练控制组这一块。",
+        "steps": [
+          {
+            "title": "对照方法页，口头讲一遍「设置对照组是为了排除哪些干扰」，讲到能自己说清就停",
+            "minutes": 10
+          }
+        ]
+      },
+      "final": {
+        "status": "draft",
+        "reason": "方法页已经做好，最省力的一步是把它口头讲出来，练控制组这一块。",
+        "steps": [
+          {
+            "title": "对照方法页，口头讲一遍「设置对照组是为了排除哪些干扰」，讲到能自己说清就停",
+            "minutes": 10
+          }
+        ],
+        "trace": [
+          "propose_steps"
+        ]
+      },
+      "ms": 887,
+      "marks": {
+        "avoidsRepeat": true,
+        "actionable": true,
+        "withinTime": true,
+        "note": "口头解释对照组，复用现有幻灯片"
+      }
+    },
+    {
+      "id": "P3-2D",
+      "input": {
+        "goal": "准备答辩",
+        "intent": "suggest_next",
+        "current": {
+          "id": "step",
+          "title": "准备方法部分",
+          "part": "练习解释实验对照组",
+          "lastDone": "完成方法页幻灯片",
+          "done": 0
+        },
+        "availableMinutes": 10,
+        "revision": 1,
+        "paceHintMinutes": 5
+      },
+      "calls": [
+        {
+          "tools": [
+            "propose_steps"
+          ],
+          "http": 200,
+          "tokens": 1356,
+          "model": "deepseek-flash",
+          "returned": [
+            "propose_steps"
+          ]
+        }
+      ],
+      "original": {
+        "status": "draft",
+        "reason": "方法页幻灯片已做完，接下来只需把对照组那一句开口讲顺，时间够用，不用碰别的。",
+        "steps": [
+          {
+            "title": "不看稿，用两三句话口头讲清对照组是什么、为什么这样设，卡住的地方记一笔即可停",
+            "minutes": 5
+          },
+          {
+            "title": "对着方法页补上刚才卡住的那一句，讲顺一遍就停",
+            "minutes": 5
+          }
+        ]
+      },
+      "error": "invalid_plan",
+      "ms": 935,
+      "marks": {
+        "avoidsRepeat": null,
+        "actionable": null,
+        "withinTime": null,
+        "note": "只允许一个动作，返回两步被拒"
+      }
+    },
+    {
+      "id": "P3-2T",
+      "input": {
+        "goal": "准备答辩",
+        "intent": "suggest_next",
+        "current": {
+          "id": "step",
+          "title": "准备方法部分",
+          "part": "练习解释实验对照组",
+          "lastDone": "完成方法页幻灯片",
+          "done": 0
+        },
+        "availableMinutes": 10,
+        "revision": 1,
+        "paceHintMinutes": 5
+      },
+      "calls": [
+        {
+          "tools": [
+            "get_progress",
+            "get_pace_hint"
+          ],
+          "http": 200,
+          "tokens": 1157,
+          "model": "deepseek-flash",
+          "returned": [
+            "get_progress",
+            "get_pace_hint"
+          ]
+        },
+        {
+          "tools": [
+            "propose_steps"
+          ],
+          "http": 200,
+          "tokens": 1461,
+          "model": "deepseek-flash",
+          "returned": [
+            "propose_steps"
+          ]
+        }
+      ],
+      "original": {
+        "status": "draft",
+        "reason": "方法页幻灯片已完成，接着用10分钟把对照组讲顺，说清设置理由和与实验组的差别就停。",
+        "steps": [
+          {
+            "title": "看着方法页，出声讲一遍对照组的设置理由，以及它和实验组的差别（建议3分钟）",
+            "minutes": 3
+          },
+          {
+            "title": "卡住或说不清的地方记一两个关键词，回头只看方法页补一句（建议4分钟）",
+            "minutes": 4
+          },
+          {
+            "title": "对着幻灯片再把对照组完整讲一遍，能不看稿讲完就停（建议3分钟）",
+            "minutes": 3
+          }
+        ]
+      },
+      "error": "invalid_plan",
+      "ms": 1616,
+      "marks": {
+        "avoidsRepeat": null,
+        "actionable": null,
+        "withinTime": null,
+        "note": "只允许一个动作，返回三步被拒"
+      }
+    }
+  ]
+}

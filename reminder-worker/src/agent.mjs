@@ -13,9 +13,11 @@ const number={type:'integer'};
 const tool=(name,description,properties={},required=Object.keys(properties))=>({name,description,inputSchema:{type:'object',properties,required,additionalProperties:false}});
 export const progressTool=tool('get_progress','读取获准的当前步骤、断点与已完成数量');
 const paceTool=tool('get_pace_hint','读取本次获准的每步建议时长');
-const proposal=tool('propose_steps','仅提交草稿，1 到 8 步，分钟总和不超过可用时间',{
+const proposal=single=>tool('propose_steps',single?
+  '只提交下一步。draft 的 steps 必须恰好一项，不能按偏好拆成多项。clarify 和 no_action 用空数组。':
+  '仅提交草稿，1 到 8 步，分钟总和不超过可用时间',{
   status:{type:'string',enum:['draft','clarify','no_action']},reason:text,
-  steps:{type:'array',items:{type:'object',properties:{title:text,minutes:number},required:['title','minutes'],additionalProperties:false}}
+  steps:{type:'array',maxItems:single?1:8,items:{type:'object',properties:{title:text,minutes:number},required:['title','minutes'],additionalProperties:false}}
 });
 
 const taskTool=tool('propose_tasks','把本人待办整理成最多12项待确认草稿，纯倾诉返回空数组',{
@@ -62,11 +64,15 @@ export function invoke(input,name,args){
     return {minutes:input.paceHintMinutes};
   }
   check(name==='propose_steps');
+  return validateDraft(input,args,input.intent==='suggest_next'?1:8);
+}
+
+function validateDraft(input,args,limit){
   shape(args,['status','reason','steps']);
   const {status,reason,steps}=args;
   check(['draft','clarify','no_action'].includes(status)&&title(reason)&&Array.isArray(steps));
   if(status==='draft'){
-    check(steps.length>=1&&steps.length<=(input.intent==='suggest_next'?1:8));
+    check(steps.length>=1&&steps.length<=limit);
     const unique=new Set();
     for(const row of steps){
       shape(row,['title','minutes']);
@@ -84,6 +90,20 @@ export function invoke(input,name,args){
     check(steps.reduce((n,s)=>n+s.minutes,0)<=input.availableMinutes);
   }else check(steps.length===0);
   return {status,reason,steps};
+}
+
+// Compatibility belongs at the provider boundary. The public tool contract stays strict.
+function providerArgs(input,name,args){
+  if(name==='propose_tasks'&&Object.hasOwn(args??{},'parameters')){
+    shape(args,['parameters']);
+    return args.parameters;
+  }
+  if(name==='propose_steps'&&input.intent==='suggest_next'&&Array.isArray(args?.steps)&&args.steps.length>1){
+    // Validate every row and the combined budget before projecting to a single draft.
+    const {steps}=validateDraft(input,args,8);
+    return {status:'draft',reason:'模型给出了多个动作，这里只展示第一步，请确认后再采用。',steps:[steps[0]]};
+  }
+  return args;
 }
 
 function simulate(input){
@@ -138,11 +158,11 @@ export async function plan(input,env,signal,send=fetch){
   const direct=!sorting&&env.AGENT_DIRECT==='1';
   const snapshot=direct?{current:input.current,paceHintMinutes:input.paceHintMinutes}:{};
   const messages=sorting?[
-    {role:'system',content:sortPrompt+' 只能调用 propose_tasks 工具，参数为上述对象。'},
+    {role:'system',content:sortPrompt+' 只能调用 propose_tasks 工具，参数顶层只有 items，不要再包一层 parameters。'},
     {role:'user',content:JSON.stringify({raw:input.raw})}
   ]:[{role:'system',content:planningPolicy(direct)},{role:'user',content:JSON.stringify({...snapshot,intent,goal,availableMinutes,currentTitle:input.current.part||input.current.title,context:input.context,followups:input.followups})}];
   for(let round=0;round<2;round++){
-    const tools=sorting?[taskTool]:direct||round?[proposal]:[progressTool,...(input.paceHintMinutes?[paceTool]:[])];
+    const tools=sorting?[taskTool]:direct||round?[proposal(intent==='suggest_next')]:[progressTool,...(input.paceHintMinutes?[paceTool]:[])];
     const response=await send('https://api.deepseek.com/chat/completions',{
       method:'POST',redirect:'manual',signal,
       headers:{'Content-Type':'application/json',Authorization:'Bearer '+env.DEEPSEEK_API_KEY},
@@ -162,8 +182,8 @@ export async function plan(input,env,signal,send=fetch){
       const name=c.function?.name;
       check(c.type==='function' && title(c.id) && tools.some(t=>t.name===name) && !trace.includes(name));
       check(typeof c.function.arguments==='string'&&c.function.arguments.length<=(sorting?8192:4096));
+      const data=providerArgs(input,name,JSON.parse(c.function.arguments));
       if(sorting){
-        const data=JSON.parse(c.function.arguments);
         shape(data,['items']);
         check(Array.isArray(data.items)&&data.items.length<=12);
         for(const row of data.items){
@@ -173,7 +193,7 @@ export async function plan(input,env,signal,send=fetch){
         const draft=extract({response:data},input.raw);
         return {runId,taskRef,operation:intent,...draft};
       }
-      const value=call(name,JSON.parse(c.function.arguments));
+      const value=call(name,data);
       if(direct||round)return finish(value);
       messages.push({role:'tool',tool_call_id:c.id,content:JSON.stringify(value)});
     }

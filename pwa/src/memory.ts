@@ -1,3 +1,5 @@
+import {category} from './category.ts';
+export {category};
 import { currentStep, blocked, type WorkTask } from './work.ts';
 
 export const month=30*86400000;
@@ -70,13 +72,6 @@ export function planningProgress(s:Context['summary'],includeCue:boolean){
     cue:includeCue?s.cue||undefined:undefined};
 }
 export type Recall={pace:ReturnType<typeof pace>;context?:Context};
-export function category(title:string){
-  if(/复现论文|编程|代码|环境配置|配置环境|调试|开发|GPU|PyTorch/i.test(title))return '编程';
-  if(/背单词|背诵|记单词/.test(title))return '记忆';
-  if(/阅读|读书|看书|读论文/.test(title))return '阅读';
-  if(/写|论文|报告|文档|文章/.test(title))return '写作';
-  return '其他';
-}
 export function peers(tasks:WorkTask[],id?:string){
   const active=tasks.find(t=>t.id===id);
   return active?tasks.filter(t=>category(t.title)===category(active.title)):tasks;
